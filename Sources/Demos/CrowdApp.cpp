@@ -14,7 +14,7 @@ namespace process {
 
     void CrowdApp::SpawnAgents() {
         mAgents.clear();
-        for (int i = 0; i < 60; ++i) { // Plus d'agents pour bien couvrir
+        for (int i = 0; i < 70; ++i) { // Plus d'agents pour bien couvrir
             graphics::Color c;
             maths::Pvector2 dir;
             int type = std::rand() % 4; 
@@ -29,15 +29,16 @@ namespace process {
 
     void CrowdApp::Update(float deltaTime) {
     // 1. Synchronisation avec le bouton "Générer" du Village
-        if (mVillage && mVillage->demandeResetAgents) {
+        if (mVillage && mVillage->DemandeResetAgents) {
             SpawnAgents();
-            mVillage->demandeResetAgents = false;
+            mVillage->DemandeResetAgents = false;
         }
 
-        // 2. Récupération de la position de la souris via la fonction de ton Application.h
+        // 2. Récupération de la position de la souris 
         maths::Pvector2 mousePos = GetMousePosition();
 
         // 3. Mise à jour du système d'explosion (gestion du timer de 3s et du son)
+        
         // On lui passe la position de la souris et la liste des agents à attirer
         mExplosionSystem.Update(deltaTime, mousePos, mVillage.get(), mAgents);
 
@@ -65,13 +66,13 @@ namespace process {
 
         // --- ÉTAPE 2 : LE DÉCOR (Routes et Maisons) ---
         if (mVillage) {
-            mVillage->drawVillage(renderer);
+            mVillage->DrawVillage(renderer);
         }
 
         // --- ÉTAPE 3 : LES AGENTS ---
         // Dessinés par-dessus les routes
         for (auto& agent : mAgents) {
-            agent.drawAgent(renderer);
+            agent.DrawAgent(renderer);
         }
 
         // --- ÉTAPE 4 : L'EXPLOSION (Effet visuel) ---
@@ -81,7 +82,7 @@ namespace process {
         // --- ÉTAPE 5 : L'INTERFACE (ImGui) ---
         // Toujours en dernier pour être au premier plan
         if (mVillage) {
-            mVillage->affiche(static_cast<int>(mAgents.size()));
+            mVillage->Affiche(static_cast<int>(mAgents.size()));
         }
     }
     

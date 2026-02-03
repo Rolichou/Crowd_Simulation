@@ -95,3 +95,5 @@ if exist "%RES_DIR%" (
 echo.
 echo Build completed successfully: %BIN_DIR%\%OUT%
 exit /b 0
+
+ 

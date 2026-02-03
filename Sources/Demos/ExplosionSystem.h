@@ -9,11 +9,11 @@ namespace process {
 
     class ExplosionSystem {
     private:
-        float mouseTimer = 0.0f;
-        maths::Pvector2 lastMousePos;
-        bool isExploding = false;
-        float explosionTimeLeft = 0.0f;
-        maths::Pvector2 explosionPos;
+        float mMouseTimer = 0.0f;
+        maths::Pvector2 mLastMousePos; //dernière position occupée par la souris
+        bool mIsExploding = false;
+        float mExplosionTimeLeft = 0.0f;
+        maths::Pvector2 mExplosionPos;
 
 
     public:
@@ -22,6 +22,6 @@ namespace process {
         
         void Update(float deltaTime, const maths::Pvector2& mousePos, Village* village, std::vector<Agent>& agents);
         void Draw(SDL_Renderer* renderer);
-        bool IsActive() const { return isExploding; }
+        bool IsActive() const { return mIsExploding; }
     };
 }

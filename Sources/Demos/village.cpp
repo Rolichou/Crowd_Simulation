@@ -10,70 +10,73 @@
 namespace process {
 
     Village::Village(maths::Pvector2 dimensions) 
-        : largeurfenetre(static_cast<int>(dimensions.x)), 
-          hauteurfenetre(static_cast<int>(dimensions.y)) {
+        : mLargeurFenetre(static_cast<int>(dimensions.x)), 
+          mHauteurFenetre(static_cast<int>(dimensions.y)) {
         std::srand(static_cast<unsigned>(std::time(nullptr)));
-        genererVillage();
+        GenererVillage();
     }
 
-    void Village::genererVillage() {
-        Maisons.clear();
-        Voies.clear();
+    void Village::GenererVillage() {
+        mMaison.clear();
+        mVoies.clear();
 
         float espacement = 100.0f; 
         float largeurRoute = 16.0f;
 
         // 1. GÉNÉRATION DES ROUTES
-        for (float x = espacement; x < largeurfenetre; x += espacement) {
+
+        for (float x = espacement; x < mLargeurFenetre; x += espacement) {
             Road r;
             r.Points.push_back({x, 0});
-            r.Points.push_back({x, (float)hauteurfenetre});
+            r.Points.push_back({x, (float)mHauteurFenetre});
             r.Couleur = graphics::Color::BlackGray;
             r.epaisseur = largeurRoute;
-            Voies.push_back(r);
+            mVoies.push_back(r);
         }
-        for (float y = espacement; y < hauteurfenetre; y += espacement) {
+
+        for (float y = espacement; y < mHauteurFenetre; y += espacement) {
             Road r;
             r.Points.push_back({0, y});
-            r.Points.push_back({(float)largeurfenetre, y});
+            r.Points.push_back({(float)mLargeurFenetre, y});
             r.Couleur = graphics::Color::BlackGray;
             r.epaisseur = largeurRoute;
-            Voies.push_back(r);
+            mVoies.push_back(r);
         }
 
         // 2. GÉNÉRATION DES MAISONS COLORÉES
+
         std::vector<graphics::Color> palette = {
             graphics::Color::Red, graphics::Color::Blue, 
             graphics::Color::Yellow, graphics::Color::Magenta, 
             graphics::Color::Cyan, graphics::Color::White
         };
 
-        for (float x = 0; x < largeurfenetre - espacement; x += espacement) {
-            for (float y = 0; y < hauteurfenetre - espacement; y += espacement) {
+        for (float x = 0; x < mLargeurFenetre - espacement; x += espacement) {
+            for (float y = 0; y < mHauteurFenetre - espacement; y += espacement) {
                 if (std::rand() % 100 < 60) { // 60% de chance d'avoir une maison
                     House h;
                     h.forme.position = { x + 35, y + 35 };
                     h.forme.dim = { 30, 30 };
                     h.couleurVive = palette[std::rand() % palette.size()];
-                    Maisons.push_back(h);
+                    mMaison.push_back(h);
                 }
             }
         }
     }
 
-    void Village::drawVillage(SDL_Renderer* Render) {
-        for (const auto& road : Voies) {
+    void Village::DrawVillage(SDL_Renderer* Render) {
+        for (const auto& road : mVoies) {
             SDL_SetRenderDrawColor(Render, road.Couleur.r, road.Couleur.g, road.Couleur.b, 255);
             if (std::abs(road.Points[0].x - road.Points[1].x) < 1.0f) {
-                SDL_FRect r = { road.Points[0].x - road.epaisseur/2, 0, road.epaisseur, (float)hauteurfenetre };
+                SDL_FRect r = { road.Points[0].x - road.epaisseur/2, 0, road.epaisseur, (float)mHauteurFenetre };
                 SDL_RenderFillRect(Render, &r);
             } else {
-                SDL_FRect r = { 0, road.Points[0].y - road.epaisseur/2, (float)largeurfenetre, road.epaisseur };
+                SDL_FRect r = { 0, road.Points[0].y - road.epaisseur/2, (float)mLargeurFenetre, road.epaisseur };
                 SDL_RenderFillRect(Render, &r);
             }
         }
 
-        for (const auto& h : Maisons) {
+        for (const auto& h : mMaison) {
             SDL_SetRenderDrawColor(Render, h.couleurVive.r, h.couleurVive.g, h.couleurVive.b, 255);
             SDL_FRect rect = { h.forme.position.x, h.forme.position.y, h.forme.dim.x, h.forme.dim.y };
             SDL_RenderFillRect(Render, &rect);
@@ -83,8 +86,8 @@ namespace process {
     }
 
     maths::Pvector2 Village::RandomPointOnRoad() {
-        if (Voies.empty()) return { 400, 300 };
-        const Road& r = Voies[std::rand() % Voies.size()];
+        if (mVoies.empty()) return { 400, 300 };
+        const Road& r = mVoies[std::rand() % mVoies.size()];
         float t = (float)std::rand() / (float)RAND_MAX;
         return {
             r.Points[0].x + t * (r.Points[1].x - r.Points[0].x),
@@ -95,7 +98,7 @@ namespace process {
     maths::Pvector2 Village::FindPointOnRoad(const maths::Pvector2& point) {
         float minDistance = 10000.0f;
         maths::Pvector2 result = point;
-        for (const auto& road : Voies) {
+        for (const auto& road : mVoies) {
             if (std::abs(road.Points[0].x - road.Points[1].x) < 1.0f) {
                 if (std::abs(point.x - road.Points[0].x) < minDistance) {
                     minDistance = std::abs(point.x - road.Points[0].x);
@@ -111,13 +114,14 @@ namespace process {
         return result;
     }
 
-    void Village::affiche(int nbAgents) {
+    void Village::Affiche(int nbAgents) {
+
         ImGui::Begin("Statistiques du Village");
         
         ImGui::Text("Infrastructures :");
         ImGui::Separator();
-        ImGui::Text("Nombre de Maisons : %zu", Maisons.size());
-        ImGui::Text("Nombre de Rues : %zu", Voies.size());
+        ImGui::Text("Nombre de mMaison : %zu", mMaison.size());
+        ImGui::Text("Nombre de Rues : %zu", mVoies.size());
         ImGui::Text("Population (Agents) : %d", nbAgents);
         
         ImGui::Spacing();
@@ -125,8 +129,8 @@ namespace process {
         ImGui::Spacing();
 
         if (ImGui::Button("Generer Nouveau Village", ImVec2(-1, 30))) {
-            genererVillage();
-            demandeResetAgents = true; 
+            GenererVillage();
+            DemandeResetAgents = true; 
         }
 
         ImGui::End();

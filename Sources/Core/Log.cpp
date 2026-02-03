@@ -41,7 +41,7 @@ namespace process {
     std::unique_ptr<Logger> Logger::sInstance = nullptr;
     bool Logger::sInitialized = false;
 
-    Logger::Logger() : mName("RihenNatural"), mLevel(LogLevel::Info) {
+    Logger::Logger() : mName("CrowdSystem"), mLevel(LogLevel::Info) {
 #ifdef _WIN32
         EnableANSIColors();
 #endif
@@ -154,3 +154,5 @@ namespace process {
     std::string ToString(bool value) { return value ? "true" : "false"; }
 
 } // namespace process
+
+

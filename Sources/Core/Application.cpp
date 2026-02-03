@@ -96,7 +96,7 @@ namespace process{
     void Application::Initialize_Imgui(){
 
         IMGUI_CHECKVERSION(); 
-        ImGui::CreateContext();
+        ImGui :: CreateContext();
 
         ImGui_ImplSDL3_InitForSDLRenderer (mWindow , mRenderer);
         ImGui_ImplSDLRenderer3_Init(mRenderer);
@@ -105,57 +105,58 @@ namespace process{
     }
 
     void Application::Run() {
-    if (!mIsInitialized) {
-        Log.Error("Cannot run application: not initialized");
-        return;
-    }
 
-    mIsRunning = true;
-    Log.Info("Starting main loop");
+        if (!mIsInitialized) {
+            Log.Error("Cannot run application: not initialized");
+            return;
+        }
+
+        mIsRunning = true;
+        Log.Info("Starting main loop");
     
-    // ÉTAPE 3 : Initialisation utilisateur 
-    Log.Debug("Calling user Setup()");
-    Setup();
+        // Initialisation utilisateur 
+        Log.Debug("Calling user Setup()");
+        Setup();
 
-    auto lastTime = std::chrono::high_resolution_clock::now();
+        auto lastTime = std::chrono::high_resolution_clock::now();
     
-    // Boucle principale 
-    while (mIsRunning) {
-        // Calcul du deltaTime 
-        auto currentTime = std::chrono::high_resolution_clock::now();
-        float deltaTime = std::chrono::duration<float>(currentTime - lastTime).count();
-        lastTime = currentTime;
+        // Boucle principale 
+        while (mIsRunning) {
+            // Calcul du deltaTime 
+            auto currentTime = std::chrono::high_resolution_clock::now();
+            float deltaTime = std::chrono::duration<float>(currentTime - lastTime).count();
+            lastTime = currentTime;
 
         
-        ProcessEvents();
-        UpdateInput();
+            ProcessEvents();
+            UpdateInput();
         
-        // Mise à jour logique utilisateur 
-        Update(deltaTime);
+            // Mise à jour logique utilisateur 
+            Update(deltaTime);
 
-        // Rendu
+            // Rendu
         
-        // 1. Préparation de la nouvelle frame ImGui
-        ImGui_ImplSDLRenderer3_NewFrame(); 
-        ImGui_ImplSDL3_NewFrame();         
-        ImGui::NewFrame();                 
+            // 1. Préparation de la nouvelle frame ImGui
+            ImGui_ImplSDLRenderer3_NewFrame(); 
+            ImGui_ImplSDL3_NewFrame();         
+            ImGui::NewFrame();                 
 
-        // 2. Appel du dessin utilisateur (Village, Agents, etc.)
-        Draw(); 
+            // 2. Appel du dessin utilisateur (Village, Agents, etc.)
+            Draw(); 
 
-        // 3. Finalisation et rendu des données ImGui sur le Renderer
-        ImGui::Render(); // 
-        ImGui_ImplSDLRenderer3_RenderDrawData(ImGui::GetDrawData(), mRenderer);
+            // 3. Finalisation et rendu des données ImGui sur le Renderer
+            ImGui::Render(); 
+            ImGui_ImplSDLRenderer3_RenderDrawData(ImGui::GetDrawData(), mRenderer);
         
-        // 4. Affichage final à l'écran
-        SDL_RenderPresent(mRenderer); // 
+            // 4. Affichage final à l'écran
+            SDL_RenderPresent(mRenderer); // 
 
-        // SOUS-ÉTAPE 4D : Limitation FPS (Environ 60 FPS) 
-        SDL_Delay(16); 
+            // SOUS-ÉTAPE 4D : Limitation FPS (Environ 60 FPS) 
+            SDL_Delay(16); 
+        }
+
+        Log.Info("Main loop ended");
     }
-
-    Log.Info("Main loop ended");
-}
 
 
     void Application::ProcessEvents() {

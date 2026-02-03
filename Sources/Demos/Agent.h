@@ -2,6 +2,7 @@
 #include <SDL3/SDL.h>
 #include "Core/maths/Pvector2.h"
 #include "../graphics/color.h"
+#include "../Core/Application.h"
 
 
 namespace process {
@@ -12,37 +13,37 @@ namespace process {
 
     class Agent {
     private:
-        maths::Pvector2 position;
-        maths::Pvector2 direction; // Direction fixe selon la couleur
-        graphics::Color couleur;
-        float vitesse = 2.0f;
-        Village* village;
+        maths::Pvector2 mPosition;
+        maths::Pvector2 mDirection; // Direction fixe selon la couleur
+        graphics::Color mCouleur;
+        float mVitesse = 2.0f;
+        Village* mVillage;
 
         AgentState state = AgentState::NORMAL;
-        maths::Pvector2 targetExplosion;
+        maths::Pvector2 mTargetExplosion;
 
     public:
-        // Constructeur mis à jour pour accepter la direction
+        // Constructeur pour accepter la Direction
         Agent(Village* v, graphics::Color couleurAgent, maths::Pvector2 dir);
 
         // Mise à jour : mouvement rectiligne et bouclage écran
         void UpdateAgent();
         
         // Rendu : avec forçage de l'alpha et contour
-        void drawAgent(SDL_Renderer* Render);
+        void DrawAgent(SDL_Renderer* Render);
 
         //comportements apres collisions
         void EchangerComportement(Agent& autre);
         void Separer(Agent& autre);
 
-        //setters pour les directions
-        void SetDirection(maths::Pvector2 d) { direction = d; }
-        void SetCouleur(graphics::Color c) { couleur = c; }
+        //setters pour les Directions
+        void SetDirection(maths::Pvector2 d) { mDirection = d; }
+        void SetCouleur(graphics::Color c) { mCouleur = c; }
 
         //getters pour les collisions
-        maths::Pvector2 GetDirection() const { return direction; }
-        graphics::Color GetCouleur() const { return couleur; }
-        maths::Pvector2 Getposition() const { return position; }
+        maths::Pvector2 GetDirection() const { return mDirection; }
+        graphics::Color GetCouleur() const { return mCouleur; }
+        maths::Pvector2 GetPosition() const { return mPosition; }
 
         // méthodes pour l'explosion
         void AttractTo(maths::Pvector2 pos);

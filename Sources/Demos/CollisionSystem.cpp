@@ -10,7 +10,7 @@ namespace process {
             for (size_t j = i + 1; j < agents.size(); ++j) {
                 
                 // Calcul de la distance au carré entre agents
-                maths::Pvector2 diff = agents[i].Getposition() - agents[j].Getposition();
+                maths::Pvector2 diff = agents[i].GetPosition() - agents[j].GetPosition();
                 float distSq = diff.x * diff.x + diff.y * diff.y;
 
                 // Si collision détectée

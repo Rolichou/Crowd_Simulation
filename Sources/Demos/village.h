@@ -34,31 +34,31 @@ namespace process{
 
     class Village{
         private:
-            std::vector <House> Maisons;
-            std::vector <Road> Voies;
-            std::vector <GreenSpaces> Parc;
+            std::vector <House> mMaison;
+            std::vector <Road> mVoies;
+            std::vector <GreenSpaces> mParc;
 
-            int largeurfenetre;
-            int hauteurfenetre;
+            int mLargeurFenetre;
+            int mHauteurFenetre;
 
         public:
 
-            bool demandeResetAgents = false;
+            bool DemandeResetAgents = false;
 
             //Constructeur :: initialise le village
             Village(maths::Pvector2 dimensions);
 
             //Methode pour generer le village
-            void genererVillage();
+            void GenererVillage();
 
             //Trouve le point le plus proche sur une voie
             maths::Pvector2 FindPointOnRoad(const maths::Pvector2& point);
 
             //Dessiner le village 
-            void drawVillage(SDL_Renderer* Render);
+            void DrawVillage(SDL_Renderer* Render);
 
             //Affichage via interface imgui
-            void affiche(int nbAgents);
+            void Affiche(int nbAgents);
 
             //Obtenir un point aléatoire sur une voie
             maths::Pvector2 RandomPointOnRoad();

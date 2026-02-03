@@ -27,7 +27,7 @@ Crowd/
 │   ├── Demos/              # Coeur de la demo Crowd
 │   └── Graphics/           # Graphismes et couleurs
 ├── Tools/Commands/         # Scripts de build
-├── pros.*                  # Scripts principaux de gestion
+├── pros.                   # Scripts principaux de gestion
 ├── Resources
     ├── app.config              # Configuration de l'application
     └── demos.config            # Configuration de la démo principale

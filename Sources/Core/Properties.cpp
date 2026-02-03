@@ -159,15 +159,15 @@ namespace process {
         // Override avec les valeurs de la ligne de commande
         if (cmdProps.windowWidth != 800) finalProps.windowWidth = cmdProps.windowWidth;
         if (cmdProps.windowHeight != 600) finalProps.windowHeight = cmdProps.windowHeight;
-        if (cmdProps.windowTitle != "RihenNatural Application") finalProps.windowTitle = cmdProps.windowTitle;
+        if (cmdProps.windowTitle != "CrowdSystem Application") finalProps.windowTitle = cmdProps.windowTitle;
         if (cmdProps.windowPosition.x != WINDOWPOS_CENTERED) finalProps.windowPosition.x = cmdProps.windowPosition.x;
         if (cmdProps.windowPosition.y != WINDOWPOS_CENTERED) finalProps.windowPosition.y = cmdProps.windowPosition.y;
         if (cmdProps.resizable) finalProps.resizable = true;
         if (cmdProps.fullscreen) finalProps.fullscreen = true;
         if (cmdProps.borderless) finalProps.borderless = true;
         if (cmdProps.highDPI) finalProps.highDPI = true;
-        if (cmdProps.applicationName != "RihenNaturalApp") finalProps.applicationName = cmdProps.applicationName;
-        if (cmdProps.organizationName != "RihenNatural") finalProps.organizationName = cmdProps.organizationName;
+        if (cmdProps.applicationName != "CrowdSystemApp") finalProps.applicationName = cmdProps.applicationName;
+        if (cmdProps.organizationName != "CrowdSystem") finalProps.organizationName = cmdProps.organizationName;
         if (!cmdProps.vsync) finalProps.vsync = false;
         if (cmdProps.targetFPS != 60) finalProps.targetFPS = cmdProps.targetFPS;
         if (!cmdProps.iconPath.empty()) finalProps.iconPath = cmdProps.iconPath;
@@ -249,3 +249,4 @@ namespace process {
     }
 
 } // namespace process
+

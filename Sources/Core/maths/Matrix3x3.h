@@ -8,7 +8,7 @@ namespace process {
                 float m[3][3];
                 
                 Matrix3x3();
-                // Matrix3x3(const Matrix3x3& other);
+                
                 Matrix3x3 operator*(const Matrix3x3& other) const;
                 
                 // Matrice identité

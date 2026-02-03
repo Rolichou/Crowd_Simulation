@@ -31,7 +31,7 @@ namespace process{
     Application* Main(Args args);
 
     /**
-     * @brief Classe principale de l'application RihenNatural
+     * @brief Classe principale de l'application CrowdSystem
      */
     class Application {
         private:
@@ -64,11 +64,13 @@ namespace process{
             
 
         public:
+            //Constructeur et destructeur
             Application(const Properties& props = Properties());
             virtual ~Application();
 
             // Méthodes d'initialisation système
-            bool Initialize();
+
+            bool Initialize();  
             void Close();
             void Initialize_Imgui();
 
