@@ -1,17 +1,25 @@
-# CrowdSystem -Framework graphique et Simulation d'agent de foule
 
-    Crowd simulation system  est un framework graphique conçu en C++ comportant une démo principale basé sur « The nature of code » 
-    de Daniel Shiffman. C'est un système de simulation d'agent de foule constitué de 4 catégories d'individu se mouvant dans un village 
-    en deux dimensions. Ce système englobe les regroupements, l'évitement (collisions) ainsi que les chemins suivis pour chaque individu.
+## CrowdSystem
+Framework graphique C++20 et simulation de comportements de foule (Steering Behaviors).
+
+## Présentation
+
+CrowdSystem est un environnement de simulation 2D conçu pour modéliser des flux d'agents autonomes. Le projet s'appuie sur les concepts de Daniel Shiffman (The Nature of Code) pour implémenter des mécaniques de regroupement, d'évitement de collisions et de suivi de chemins dynamiques.
+
+## Description
+CrowdSystem est une plateforme d'expérimentation pour la simulation de foules en milieu urbain 2D. Le projet vise à recréer des comportements collectifs émergents à partir de règles individuelles simples.
+
+L'environnement simule un village composé de zones de circulation (routes), de secteurs résidentiels et d'espaces verts. Chaque agent est autonome et réagit en temps réel à son entourage, permettant d'observer des phénomènes de flux, de congestion et de réorganisation après des perturbations extérieures. Le framework est conçu pour être facilement extensible, permettant l'ajout de nouveaux types d'agents ou de nouvelles logiques de navigation.
 
 ## Fonctionnalités
+- **Engine 2D**  : Gestion des transformations matricielles et pipeline de rendu optimisé.
 
-- **Moteur graphique 2D** avec transformations matricielles
-- **Simulation d'agents de foule** avec mecanisme de regroupement, d'évitement
-- **Système de logging** avancé avec couleurs et timestamps
-- **Gestion d'événements** (souris, clavier)
-- **Mathématiques 2D** (vecteurs, matrices, transformations)
-- **Build system cross-platform** (Windows et Linux)
+- **Comportements IA** : Algorithmes de séparation, d'alignement et de cohésion.
+
+- **Cross-Platform** : Systèmes de build automatisés pour Windows (MinGW/Clang) et Linux (Clang++).
+
+- **Architecture** : Gestionnaire d'événements, moteur mathématique propriétaire et système de log thread-safe.
+
 
 ## 📦 Structure du Projet
 
@@ -51,24 +59,24 @@ Crowd/
     ./pros help
     ```
 
-## Description du projet
+## Mécaniques de Simulation
 
-    CrowdSimulationSystem est un système de simulation d'agent de foule avec comportement de regroupement, d'évitement et de chemin
-    suivi. Il est constitué de 04 catégories d'agents représenté sous diverses couleurs (rouge, jaune, magenta, cyan) pouvant se
-    mouvoir dans un village en 2D composé de routes(chemins gris bitume), de maisons, et d'espaces verts. 
+# Flux directionnels
 
-    # Direction des agents
-        - **Rouge**  deplacement de la gauche vers la droite
-        - **Magenta**  déplacement ascendant
-        - **Cyan** déplacement de la droite vers la gauche
-        - **Jaune** déplacement descendant
+Les agents sont répartis en 4 catégories avec des directions prédéfinies :
 
-    # Système de collisions 
+**Rouge** : Ouest → Est.
 
-        Lorsque deux (02) agents de couleurs différentes se rencontrent, il se produit un changement d'energie. Autrement dit, il y'a
-        échange de propriétés directionnelles. Lorsqu'un agent atteint le bord de l'écran, il est directement redirigé vers le bord opposé.
+**Magenta** : Sud → Nord.
 
-    # Systéme de regroupement
-        Les agents se regroupent après une explosion déclenchée lorsque le curseur de la souris reste immobile sur une voie pendant exactement
-        05 secondes. elle se matérialise par un fond orangé. 02 secondes après, les agents retrouvent leur position initiale.
+**Cyan** : Est → Ouest.
 
+**Jaune** : Nord → Sud.
+
+# Interactions
+
+**Collisions** : En cas de contact entre agents de groupes différents, une inversion d'énergie et de direction est appliquée.
+
+**Panic Event** : Si le curseur reste immobile 5 secondes sur une voie, une dispersion forcée est déclenchée (fond orange).
+
+**Régulation** : Les agents retrouvent leur état initial 2 secondes après une perturbation.
